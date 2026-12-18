@@ -319,7 +319,15 @@ window.NexusApp.Hub = (function() {
     const searchInput = document.getElementById('hub-quick-filter-input');
     if (searchInput) {
       searchInput.value = '';
-      setTimeout(() => searchInput.focus(), 100);
+      // Auto-focus only on desktop (so typing works right away).
+      // On phones/tablets, focusing would pop up the keyboard immediately,
+      // so the keyboard now appears only when the user taps the filter box.
+      if (!isMobileView()) {
+        setTimeout(() => searchInput.focus(), 100);
+      } else if (document.activeElement && document.activeElement !== document.body) {
+        // Make sure nothing keeps focus from before the hub opened
+        try { document.activeElement.blur(); } catch (e) { /* ignore */ }
+      }
     }
   }
 
